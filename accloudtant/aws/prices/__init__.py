@@ -80,25 +80,25 @@ def process_ec2():
 
 
 def process_model(url, instances=None):
-    """
-    Given the URL of a AWS JS pricing table generator, invokes the
-    corresponding processing function according to section_names.
-    """
-    if instances is None:
-        instances = {}
-    js_name = url.split('/')[-1]
     pricing = requests.get(url)
     for js_line in io.StringIO(pricing.text.replace("\n", "")):
         if 'callback' in js_line:
             data = fix_lazy_json(
                     re.sub(r".*callback\((.+)\).*", r"\1", js_line))
             data = json.loads(data)
+    if instances is None:
+        instances = {}
+    """
+    Given the URL of a AWS JS pricing table generator, invokes the
+    corresponding processing function according to section_names.
+    """
+    return instances
     if js_name not in section_names:
         processor = process_not_implemented
     else:
         processor = section_names[js_name]['process']
     instances = processor(data, js_name, instances)
-    return instances
+    js_name = url.split('/')[-1]
 
 
 def process_generic(data, js_name, instances=None):
