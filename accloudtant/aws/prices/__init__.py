@@ -209,11 +209,12 @@ def process_data_transfer(data, js_name, instances=None):
 
 
 def process_ebs(data, js_name, instances=None):
+    generic, instances = process_generic(data, js_name, instances)
     """
     Given the JSON for the EBS pricing, it loads EBS pricing into instances
     dict.
     """
-    generic, instances = process_generic(data, js_name, instances)
+    return instances
     for region_data in data['config']['regions']:
         region = region_data['region']
         if region not in instances[generic['kind']]:
@@ -221,7 +222,6 @@ def process_ebs(data, js_name, instances=None):
         for ebs_type in region_data['types']:
             price = ebs_type['values'][0]['prices']['USD']
             instances[generic['kind']][region][ebs_type['name']] = price
-    return instances
 
 
 def process_eip(data, js_name, instances=None):
