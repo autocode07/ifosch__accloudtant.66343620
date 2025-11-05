@@ -39,28 +39,7 @@ def print_prices(instances=None):
             ]
     table = []
     for ec2_kind in ['linux']:
-        for size in sorted(instances[ec2_kind][region].keys()):
-            on_demand = instances[ec2_kind][region][size]['od']
-            reserved_1yr = instances[ec2_kind][region][size]['ri']['yrTerm1']
-            reserved_3yr = instances[ec2_kind][region][size]['ri']['yrTerm3']
-            nu = 'noUpfront'
-            pu = 'partialUpfront'
-            au = 'allUpfront'
-            no_upfront = reserved_1yr[nu]['effectiveHourly']
-            partial_upfront_1yr = reserved_1yr[pu]['effectiveHourly']
-            all_upfront_1yr = reserved_1yr[au]['effectiveHourly']
-            partial_upfront_3yr = reserved_3yr[pu]['effectiveHourly']
-            all_upfront_3yr = reserved_3yr[au]['effectiveHourly']
-            row = [
-                    size,
-                    on_demand,
-                    no_upfront,
-                    partial_upfront_1yr,
-                    all_upfront_1yr,
-                    partial_upfront_3yr,
-                    all_upfront_3yr
-                    ]
-            table.append(row)
+        pass
     output = "EC2 (Hourly prices, no upfronts, no instance type features):\n"
     output += tabulate(table, headers)
     return output
