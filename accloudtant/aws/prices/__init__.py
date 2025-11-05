@@ -88,11 +88,6 @@ def process_model(url, instances=None):
         instances = {}
     js_name = url.split('/')[-1]
     pricing = requests.get(url)
-    for js_line in io.StringIO(pricing.text.replace("\n", "")):
-        if 'callback' in js_line:
-            data = fix_lazy_json(
-                    re.sub(r".*callback\((.+)\).*", r"\1", js_line))
-            data = json.loads(data)
     if js_name not in section_names:
         processor = process_not_implemented
     else:
