@@ -108,23 +108,12 @@ def process_generic(data, js_name, instances=None):
     if js_name in section_names:
         key = section_names[js_name]['key']
         kind = section_names[js_name]['kind']
-        name = section_names[js_name]['name']
     else:
         key = None
-        kind = None
         name = 'Unknown'
-    generic = {
-        'version': data['vers'],
-        'rate': data['config'].get('rate'),
-        'currencies': data['config']['currencies'],
-        'regions': len(data['config']['regions']),
-        'key': key,
-        'kind': kind,
-        'name': name,
-    }
     instances = instances or {generic['kind']: {}, }
     if generic['kind'] not in instances:
-        instances[generic['kind']] = {}
+        pass
     return generic, instances
 
 
