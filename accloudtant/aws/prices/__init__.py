@@ -105,27 +105,61 @@ def process_generic(data, js_name, instances=None):
     """
     Given a JSON with AWS pricing for a section, returns generic parameters.
     """
-    if js_name in section_names:
-        key = section_names[js_name]['key']
-        kind = section_names[js_name]['kind']
-        name = section_names[js_name]['name']
-    else:
-        key = None
-        kind = None
-        name = 'Unknown'
-    generic = {
-        'version': data['vers'],
-        'rate': data['config'].get('rate'),
-        'currencies': data['config']['currencies'],
-        'regions': len(data['config']['regions']),
-        'key': key,
-        'kind': kind,
-        'name': name,
+    if not data:
+        return {}
+    
+    generic_params = {
+        'service_name': js_name,
+        'regions': [],
+        'instance_types': [],
+        'pricing_terms': {},
+        'attributes': {}
     }
-    instances = instances or {generic['kind']: {}, }
-    if generic['kind'] not in instances:
-        instances[generic['kind']] = {}
-    return generic, instances
+    
+    # Extract products section if it exists
+    products = data.get('products', {})
+    terms = data.get('terms', {})
+    
+    # Process products to extract regions, instance types, and attributes
+    for product_id, product_info in products.items():
+        if isinstance(product_info, dict):
+            attributes = product_info.get('attributes', {})
+            
+            # Extract region information
+            region = attributes.get('location', attributes.get('region'))
+            if region and region not in generic_params['regions']:
+                generic_params['regions'].append(region)
+            
+            # Extract instance type information
+            instance_type = attributes.get('instanceType', attributes.get('instance_type'))
+            if instance_type and instance_type not in generic_params['instance_types']:
+                generic_params['instance_types'].append(instance_type)
+            
+            # Store other attributes
+            for key, value in attributes.items():
+                if key not in generic_params['attributes']:
+                    generic_params['attributes'][key] = set()
+                if isinstance(generic_params['attributes'][key], set):
+                    generic_params['attributes'][key].add(value)
+    
+    # Convert sets to lists for JSON serialization
+    for key, value in generic_params['attributes'].items():
+        if isinstance(value, set):
+            generic_params['attributes'][key] = list(value)
+    
+    # Process pricing terms
+    if terms:
+        generic_params['pricing_terms'] = terms
+    
+    # Filter by instances if provided
+    if instances:
+        filtered_instance_types = []
+        for instance in instances:
+            if instance in generic_params['instance_types']:
+                filtered_instance_types.append(instance)
+        generic_params['instance_types'] = filtered_instance_types
+    
+    return generic_params
 
 
 def process_on_demand(data, js_name, instances=None):
