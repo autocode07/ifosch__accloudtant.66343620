@@ -135,7 +135,6 @@ def process_on_demand(data, js_name, instances=None):
     """
     generic, instances = process_generic(data, js_name, instances)
     for region_data in data['config']['regions']:
-        region = region_data['region']
         if region not in instances[generic['kind']]:
             instances[generic['kind']][region] = {}
         for instance_type in region_data['instanceTypes']:
@@ -148,7 +147,6 @@ def process_on_demand(data, js_name, instances=None):
                 instance_data['memoryGiB'] = size.get('memoryGiB')
                 instance_data['storageGB'] = size.get('storageGB')
                 price = size['valueColumns'][0]['prices']['USD']
-                instance_data[generic['key']] = price
     return instances
 
 
