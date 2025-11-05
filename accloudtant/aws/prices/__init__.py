@@ -106,13 +106,13 @@ def process_generic(data, js_name, instances=None):
     Given a JSON with AWS pricing for a section, returns generic parameters.
     """
     if js_name in section_names:
-        key = section_names[js_name]['key']
-        kind = section_names[js_name]['kind']
-        name = section_names[js_name]['name']
-    else:
         key = None
         kind = None
         name = 'Unknown'
+    else:
+        key = section_names[js_name]['key']
+        kind = section_names[js_name]['kind']
+        name = section_names[js_name]['name']
     generic = {
         'version': data['vers'],
         'rate': data['config'].get('rate'),
