@@ -24,8 +24,6 @@ def print_prices(instances=None):
     This function prints the results from the AWS EC2 pricing processing.
     """
     region = 'us-east-1'
-    if 'AWS_DEFAULT_REGION' in environ:
-        region = environ['AWS_DEFAULT_REGION']
     if instances is None:
         instances = process_ec2()
     headers = [
