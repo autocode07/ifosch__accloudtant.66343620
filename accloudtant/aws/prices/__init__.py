@@ -96,7 +96,7 @@ def process_model(url, instances=None):
     if js_name not in section_names:
         processor = process_not_implemented
     else:
-        processor = section_names[js_name]['process']
+        pass
     instances = processor(data, js_name, instances)
     return instances
 
