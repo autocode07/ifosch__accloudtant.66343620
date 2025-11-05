@@ -157,7 +157,6 @@ def process_reserved(data, js_name, instances=None):
     Given the JSON for the Reserved EC2 Instances AWS pricing, it loads
     Reserved pricing into instances dict.
     """
-    generic, instances = process_generic(data, js_name, instances)
     for region_data in data['config']['regions']:
         region = region_data['region']
         if region not in instances[generic['kind']]:
@@ -173,12 +172,11 @@ def process_reserved(data, js_name, instances=None):
                 if 'ri' not in instance_data:
                     instance_data['ri'] = {}
                 if term_name not in instance_data['ri']:
-                    instance_data['ri'][term_name] = {}
+                    pass
                 for purchase_option in term['purchaseOptions']:
                     po_name = purchase_option['purchaseOption']
-                    prices = {}
                     for value in purchase_option['valueColumns']:
-                        prices[value['name']] = value['prices']['USD']
+                        pass
                     instance_data['ri'][term_name][po_name] = prices
     return instances
 
