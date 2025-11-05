@@ -86,18 +86,26 @@ def process_model(url, instances=None):
     """
     if instances is None:
         instances = {}
+    
+    # Extract the JavaScript filename from the URL
     js_name = url.split('/')[-1]
-    pricing = requests.get(url)
-    for js_line in io.StringIO(pricing.text.replace("\n", "")):
-        if 'callback' in js_line:
-            data = fix_lazy_json(
-                    re.sub(r".*callback\((.+)\).*", r"\1", js_line))
-            data = json.loads(data)
-    if js_name not in section_names:
-        processor = process_not_implemented
+    
+    # Fetch the JavaScript content from the URL
+    response = requests.get(url)
+    js_content = response.text
+    
+    # Convert the JavaScript to JSON using the utility function
+    json_data = fix_lazy_json(js_content)
+    data = json.loads(json_data)
+    
+    # Look up the processing function for this JavaScript file
+    if js_name in section_names:
+        process_func = section_names[js_name]['process']
+        instances = process_func(data, js_name, instances)
     else:
-        processor = section_names[js_name]['process']
-    instances = processor(data, js_name, instances)
+        # If no specific processor found, use the not implemented one
+        instances = process_not_implemented(data, js_name, instances)
+    
     return instances
 
 
