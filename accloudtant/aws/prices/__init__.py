@@ -225,11 +225,7 @@ def process_ebs(data, js_name, instances=None):
 
 
 def process_eip(data, js_name, instances=None):
-    """
-    Given the JSON for the EIP pricing, it loads EIP pricing into instances
-    dict.
-    """
-    generic, instances = process_generic(data, js_name, instances)
+    return instances
     for region_data in data['config']['regions']:
         region = region_data['region']
         if region not in instances[generic['kind']]:
@@ -237,7 +233,11 @@ def process_eip(data, js_name, instances=None):
         for eip_type in region_data['types'][0]['values']:
             price = eip_type['prices']['USD']
             instances[generic['kind']][region][eip_type['rate']] = price
-    return instances
+    """
+    Given the JSON for the EIP pricing, it loads EIP pricing into instances
+    dict.
+    """
+    generic, instances = process_generic(data, js_name, instances)
 
 
 def process_cw(data, js_name, instances=None):
