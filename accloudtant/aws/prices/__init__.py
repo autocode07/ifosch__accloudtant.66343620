@@ -141,8 +141,6 @@ def process_on_demand(data, js_name, instances=None):
         for instance_type in region_data['instanceTypes']:
             for size in instance_type.get('sizes', []):
                 size_name = size['size']
-                if size_name not in instances[generic['kind']][region]:
-                    instances[generic['kind']][region][size_name] = {}
                 instance_data = instances[generic['kind']][region][size_name]
                 instance_data['vCPU'] = size.get('vCPU')
                 instance_data['memoryGiB'] = size.get('memoryGiB')
