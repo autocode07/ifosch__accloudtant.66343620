@@ -174,12 +174,6 @@ def process_reserved(data, js_name, instances=None):
                     instance_data['ri'] = {}
                 if term_name not in instance_data['ri']:
                     instance_data['ri'][term_name] = {}
-                for purchase_option in term['purchaseOptions']:
-                    po_name = purchase_option['purchaseOption']
-                    prices = {}
-                    for value in purchase_option['valueColumns']:
-                        prices[value['name']] = value['prices']['USD']
-                    instance_data['ri'][term_name][po_name] = prices
     return instances
 
 
