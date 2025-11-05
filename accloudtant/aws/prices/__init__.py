@@ -234,9 +234,9 @@ def process_eip(data, js_name, instances=None):
         region = region_data['region']
         if region not in instances[generic['kind']]:
             instances[generic['kind']][region] = {}
-        for eip_type in region_data['types'][0]['values']:
-            price = eip_type['prices']['USD']
-            instances[generic['kind']][region][eip_type['rate']] = price
+        for eip_type in region_data['types']:
+            price = eip_type['values'][0]['prices']['USD']
+            instances[generic['kind']][region][eip_type['name']] = price
     return instances
 
 
