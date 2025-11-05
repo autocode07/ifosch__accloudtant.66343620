@@ -266,9 +266,9 @@ def process_elb(data, js_name, instances=None):
         region = region_data['region']
         if region not in instances[generic['kind']]:
             instances[generic['kind']][region] = {}
-        for elb_type in region_data['types'][0]['values']:
-            price = elb_type['prices']['USD']
-            instances[generic['kind']][region][elb_type['rate']] = price
+        for elb_type in region_data['types']:
+            price = elb_type['values'][0]['prices']['USD']
+            instances[generic['kind']][region][elb_type['name']] = price
     return instances
 
 
