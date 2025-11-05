@@ -277,8 +277,7 @@ def process_not_implemented(data, js_name, instances=None):
     Given the JSON of a AWS pricing section which was not-implemented.
     """
     generic, instances = process_generic(data, js_name, instances)
-    warnings.warn("WARN: Parser not implemented for {}".format(
-        generic['name']))
+    warnings.warn(f"Processing for {js_name} ({generic['name']}) is not implemented yet")
     return instances
 
 section_names = {
