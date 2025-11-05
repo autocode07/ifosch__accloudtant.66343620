@@ -94,9 +94,9 @@ def process_model(url, instances=None):
                     re.sub(r".*callback\((.+)\).*", r"\1", js_line))
             data = json.loads(data)
     if js_name not in section_names:
-        processor = process_not_implemented
-    else:
         processor = section_names[js_name]['process']
+    else:
+        processor = process_not_implemented
     instances = processor(data, js_name, instances)
     return instances
 
