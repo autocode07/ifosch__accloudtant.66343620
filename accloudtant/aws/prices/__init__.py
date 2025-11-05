@@ -93,10 +93,6 @@ def process_model(url, instances=None):
             data = fix_lazy_json(
                     re.sub(r".*callback\((.+)\).*", r"\1", js_line))
             data = json.loads(data)
-    if js_name not in section_names:
-        processor = process_not_implemented
-    else:
-        processor = section_names[js_name]['process']
     instances = processor(data, js_name, instances)
     return instances
 
