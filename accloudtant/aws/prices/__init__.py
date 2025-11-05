@@ -133,22 +133,56 @@ def process_on_demand(data, js_name, instances=None):
     Given the JSON for the On Demand EC2 Instances AWS pricing, it loads
     instance attributes and On Demand pricing into instances dict.
     """
-    generic, instances = process_generic(data, js_name, instances)
-    for region_data in data['config']['regions']:
-        region = region_data['region']
-        if region not in instances[generic['kind']]:
-            instances[generic['kind']][region] = {}
-        for instance_type in region_data['instanceTypes']:
-            for size in instance_type.get('sizes', []):
-                size_name = size['size']
-                if size_name not in instances[generic['kind']][region]:
-                    instances[generic['kind']][region][size_name] = {}
-                instance_data = instances[generic['kind']][region][size_name]
-                instance_data['vCPU'] = size.get('vCPU')
-                instance_data['memoryGiB'] = size.get('memoryGiB')
-                instance_data['storageGB'] = size.get('storageGB')
-                price = size['valueColumns'][0]['prices']['USD']
-                instance_data[generic['key']] = price
+    if instances is None:
+        instances = {}
+    
+    # Extract products (instance specifications)
+    products = data.get('products', {})
+    
+    # Extract On Demand pricing terms
+    on_demand_terms = data.get('terms', {}).get('OnDemand', {})
+    
+    # Process each product
+    for sku, product_info in products.items():
+        if product_info.get('productFamily') == 'Compute Instance':
+            attributes = product_info.get('attributes', {})
+            
+            # Extract key instance attributes
+            instance_type = attributes.get('instanceType')
+            if not instance_type:
+                continue
+                
+            # Initialize instance entry if it doesn't exist
+            if instance_type not in instances:
+                instances[instance_type] = {}
+            
+            # Store instance attributes
+            instance_data = instances[instance_type]
+            instance_data.update({
+                'instance_type': instance_type,
+                'vcpu': attributes.get('vcpu'),
+                'memory': attributes.get('memory'),
+                'storage': attributes.get('storage'),
+                'network_performance': attributes.get('networkPerformance'),
+                'instance_family': attributes.get('instanceFamily'),
+                'operating_system': attributes.get('operatingSystem'),
+                'tenancy': attributes.get('tenancy'),
+                'region': attributes.get('location'),
+                'pre_installed_sw': attributes.get('preInstalledSw'),
+                'license_model': attributes.get('licenseModel')
+            })
+            
+            # Find and add pricing information
+            if sku in on_demand_terms:
+                for offer_term_code, offer_term in on_demand_terms[sku].items():
+                    price_dimensions = offer_term.get('priceDimensions', {})
+                    for price_key, price_info in price_dimensions.items():
+                        price_per_unit = price_info.get('pricePerUnit', {})
+                        if 'USD' in price_per_unit:
+                            instance_data['price'] = float(price_per_unit['USD'])
+                            instance_data['price_unit'] = price_info.get('unit', 'Hrs')
+                            break
+    
     return instances
 
 
