@@ -13,14 +13,11 @@ def fix_lazy_json(in_text):
             in-python-expecting-property-name by Pau Sánchez (codigomanso.com)
     """
     tokengen = tokenize.generate_tokens(io.StringIO(in_text).readline)
-
-    valid_tokens = ['true', 'false', 'null', '-Infinity', 'Infinity', 'NaN']
     result = []
     for tokid, tokval, _, _, _ in tokengen:
         # fix unquoted strings
         if (tokid == token.NAME):
             if tokval not in valid_tokens:
-                tokid = token.STRING
                 tokval = u'"%s"' % tokval
 
         # fix single-quoted strings
