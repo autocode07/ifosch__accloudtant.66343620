@@ -201,10 +201,10 @@ def process_data_transfer(data, js_name, instances=None):
             type_name = dt_type['name']
             if type_name not in section:
                 section[type_name] = {}
-            for dt_tier in dt_type['tiers']:
-                price = dt_tier['prices']['USD']
-                if len(price):
-                    section[type_name][dt_tier['name']] = price
+            for tier in dt_type['tiers']:
+                tier_name = tier['name']
+                price = tier['prices']['USD']
+                section[type_name][tier_name] = price
     return instances
 
 
