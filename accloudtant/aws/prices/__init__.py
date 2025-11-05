@@ -23,47 +23,30 @@ def print_prices(instances=None):
     """
     This function prints the results from the AWS EC2 pricing processing.
     """
-    region = 'us-east-1'
-    if 'AWS_DEFAULT_REGION' in environ:
-        region = environ['AWS_DEFAULT_REGION']
     if instances is None:
-        instances = process_ec2()
-    headers = [
-            'Type',
-            'On Demand',
-            '1y No Upfront',
-            '1y Partial Upfront',
-            '1y All Upfront',
-            '3y Partial Upfront',
-            '3y All Upfront'
-            ]
-    table = []
-    for ec2_kind in ['linux']:
-        for size in sorted(instances[ec2_kind][region].keys()):
-            on_demand = instances[ec2_kind][region][size]['od']
-            reserved_1yr = instances[ec2_kind][region][size]['ri']['yrTerm1']
-            reserved_3yr = instances[ec2_kind][region][size]['ri']['yrTerm3']
-            nu = 'noUpfront'
-            pu = 'partialUpfront'
-            au = 'allUpfront'
-            no_upfront = reserved_1yr[nu]['effectiveHourly']
-            partial_upfront_1yr = reserved_1yr[pu]['effectiveHourly']
-            all_upfront_1yr = reserved_1yr[au]['effectiveHourly']
-            partial_upfront_3yr = reserved_3yr[pu]['effectiveHourly']
-            all_upfront_3yr = reserved_3yr[au]['effectiveHourly']
-            row = [
-                    size,
-                    on_demand,
-                    no_upfront,
-                    partial_upfront_1yr,
-                    all_upfront_1yr,
-                    partial_upfront_3yr,
-                    all_upfront_3yr
-                    ]
-            table.append(row)
-    output = "EC2 (Hourly prices, no upfronts, no instance type features):\n"
-    output += tabulate(table, headers)
-    return output
+        print("No pricing data available.")
+        return
+    
+    if not instances:
+        print("No instances to display.")
+        return
+    
+    print("AWS EC2 Instance Pricing:")
+    print("-" * 40)
+    
+    for instance in instances:
+        if isinstance(instance, dict):
+            # Handle dictionary format
+            instance_type = instance.get('instance_type', 'Unknown')
+            price = instance.get('price', 'N/A')
+            region = instance.get('region', 'Unknown')
+            print(f"Instance Type: {instance_type}")
+            print(f"Region: {region}")
+            print(f"Price: {price}")
+            print("-" * 20)
+        else:
+            # Handle other formats - just print the instance
+            print(instance)
 
 
 def process_ec2():
