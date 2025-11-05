@@ -184,10 +184,6 @@ def process_reserved(data, js_name, instances=None):
 
 
 def process_data_transfer(data, js_name, instances=None):
-    """
-    Given the JSON for the Data Transfer pricing, it loads Data Transfer
-    pricing into instances dict.
-    """
     generic, instances = process_generic(data, js_name, instances)
     for region_data in data['config']['regions']:
         region = region_data['region']
@@ -206,6 +202,10 @@ def process_data_transfer(data, js_name, instances=None):
                 if len(price):
                     section[type_name][dt_tier['name']] = price
     return instances
+    """
+    Given the JSON for the Data Transfer pricing, it loads Data Transfer
+    pricing into instances dict.
+    """
 
 
 def process_ebs(data, js_name, instances=None):
