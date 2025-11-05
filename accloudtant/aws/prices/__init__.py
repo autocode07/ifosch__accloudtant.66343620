@@ -16,7 +16,8 @@ class Prices(object):
         self.output = print_prices(self.prices)
 
     def __repr__(self):
-        return self.output
+        """TODO: Implement this function"""
+        pass
 
 
 def print_prices(instances=None):
