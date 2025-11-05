@@ -11,12 +11,14 @@ from accloudtant.utils import fix_lazy_json
 
 
 class Prices(object):
+
     def __init__(self):
-        self.prices = process_ec2()
-        self.output = print_prices(self.prices)
+        """TODO: Implement this function"""
+        self.instances = process_ec2()
 
     def __repr__(self):
-        return self.output
+        """TODO: Implement this function"""
+        return print_prices(self.instances)
 
 
 def print_prices(instances=None):
